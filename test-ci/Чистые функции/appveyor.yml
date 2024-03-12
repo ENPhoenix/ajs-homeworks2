@@ -1,0 +1,17 @@
+version: 1.0.{build}
+
+init:
+  - git config --global core.autocrlf true
+
+install:
+  - ps: Install-Product node 16
+  - npm install
+
+build_script:
+  - npm run build
+
+test_script:
+  - npm test
+
+cache:
+  - node_modules
